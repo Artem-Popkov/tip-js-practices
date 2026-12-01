@@ -27,3 +27,8 @@
 - [Практическая работа №12](./practice-12/README.md)
 
 [Запуск и проверка КР4](./reports/kr4/README.md).
+
+- [Практическая работа №13](./practice-13/README.md)
+- [Практическая работа №14](./practice-14/README.md)
+
+[Запуск и проверка КР5](./reports/kr5/README.md).

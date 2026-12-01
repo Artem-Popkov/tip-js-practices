@@ -1,0 +1,30 @@
+Намеренно заменена безопасная ошибка500 на error.message. Ожидается FAIL.
+✖ Вариант 7: произвольный SQLSTATE и внутренние сведения не раскрываются в 500 (26.773834ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.079041
+
+✖ failing tests:
+
+test at tests/integration/variant-07.test.js:6:1
+✖ Вариант 7: произвольный SQLSTATE и внутренние сведения не раскрываются в 500 (26.773834ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /SECRET|XX000|detail|stack/. Input:
+  
+  '{"error":{"code":"INTERNAL_ERROR","message":"SECRET_SQL_PASSWORD"}}'
+  
+      at TestContext.<anonymous> (file:///Users/artem/Desktop/tip-js-practices/practice-13/tests/integration/variant-07.test.js:21:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"error":{"code":"INTERNAL_ERROR","message":"SECRET_SQL_PASSWORD"}}',
+    expected: /SECRET|XX000|detail|stack/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

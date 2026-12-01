@@ -1,0 +1,22 @@
+
+> tip-practice-13@1.0.0 test:db
+> node --env-file-if-exists=.env --test --test-concurrency=1 tests/database/*.test.js
+
+BEGIN
+DELETE FROM public.tasks
+DELETE FROM public.categories
+INSERT INTO public.categories (id, name) VALUES ($1,$2),($3,$4),($5,$6)
+Провоцируем нарушение CHECK(priority) внутри транзакции
+ROLLBACK
+ROLLBACK подтверждён: все 13 записей сохранены, включая id 35
+✔ КР5: реальная ошибка PostgreSQL откатывает всю транзакцию (33.762ms)
+✔ КР5: настоящий HTTP POST/PATCH/DELETE изменяет реальные таблицы PostgreSQL (64.844125ms)
+✔ CRUD работает на отдельной учебной базе PostgreSQL (34.1705ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270.846084
